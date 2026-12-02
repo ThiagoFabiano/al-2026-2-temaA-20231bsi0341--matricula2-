@@ -32,7 +32,7 @@ python run_all.py   # regenera results/ a partir de data/raw/, sem internet
 pytest
 ```
 
-Tempo aproximado de execução de `run_all.py`: _(a medir)_.
+Tempo aproximado de execução de `run_all.py`: cerca de 5 s para as Etapas 1 e 2. As Etapas 3 a 8 ainda não estão implementadas: `run_all.py` as lista como pendentes ao final, sem interromper a execução.
 
 `src/download.py` foi executado uma única vez para gerar `data/raw/` e `data/MANIFEST.txt` e **não** faz parte de `run_all.py`.
 
@@ -72,3 +72,7 @@ relatorio/           fonte do relatório e PDF
 | Casos anuais da API no ES e semanas sem nenhum caso no estado (E1) | `results/tabelas/e1_notificacao_anual_es.csv` | `src/etapa1.py` |
 | Série de níveis de Serra (E1) | `results/figuras/e1_serie_serra.png` | `src/etapa1.py` |
 | Mapa de calor município × ano, nível ≥ 3 (E1) | `results/figuras/e1_mapa_nivel3_ano.png`, `results/tabelas/e1_fracao_nivel3_ano.csv` | `src/etapa1.py` |
+| C, P̂, erros-padrão e P̂ com Laplace (E2) | `results/tabelas/e2_{C,P,erro_padrao,P_laplace}_{serra,escolhido,es}.csv` | `src/etapa2.py` |
+| π e ‖π − π^(α)‖₁ (E2) | `results/tabelas/e2_pi_laplace.csv` | `src/etapa2.py` |
+| Verificações da E2 | `results/tabelas/e2_verificacao.csv` | `src/etapa2.py` |
+| Mapas de calor de P̂ (E2) | `results/figuras/e2_mapas_P.png` | `src/etapa2.py` |
