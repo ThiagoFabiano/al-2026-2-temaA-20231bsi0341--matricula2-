@@ -1,11 +1,14 @@
 # [IA] Claude Code - 2026-11-19 - download da lista de municípios do ES (IBGE) com registro no manifesto
 import hashlib
+import io
 import json
 import os
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 
+import pandas as pd
 import requests
 
 RAIZ = Path(__file__).resolve().parent.parent
@@ -15,6 +18,16 @@ MANIFESTO = RAIZ / "data" / "MANIFEST.txt"
 URL_MUNICIPIOS = "https://servicodados.ibge.gov.br/api/v1/localidades/estados/32/municipios"
 TOTAL_MUNICIPIOS_ES = 78
 GEOCODE_SERRA = 3205002
+
+URL_INFODENGUE = (
+    "https://info.dengue.mat.br/api/alertcity?geocode={g}&disease=dengue"
+    "&format=csv&ew_start=1&ew_end=53&ey_start={a}&ey_end={b}"
+)
+ANO_INICIO = 2015
+ANO_FIM = 2025
+COLUNAS_ESSENCIAIS = ("SE", "nivel", "versao_modelo")
+PAUSA = 1.0
+TENTATIVAS = 3
 
 
 def baixar(url, timeout=60):
@@ -79,14 +92,83 @@ def baixar_municipios(dir_raw=DIR_RAW, manifesto=MANIFESTO):
     municipios = extrair_municipios(dados)
     validar_municipios(municipios)
     return municipios
+# [/IA]
+
+
+# [IA] Claude Code - 2026-11-28 - download dos dados de dengue do InfoDengue dos 78 municípios com registro no manifesto
+def carregar_municipios(dir_raw=DIR_RAW, manifesto=MANIFESTO):
+    arquivo = Path(dir_raw) / "municipios_es.json"
+    if not arquivo.exists():
+        return baixar_municipios(dir_raw, manifesto)
+    municipios = extrair_municipios(json.loads(arquivo.read_bytes()))
+    validar_municipios(municipios)
+    return municipios
+
+
+def baixar_com_tentativas(url, tentativas=TENTATIVAS, pausa=PAUSA):
+    for tentativa in range(1, tentativas + 1):
+        try:
+            return baixar(url)
+        except RuntimeError:
+            if tentativa == tentativas:
+                raise
+            time.sleep(pausa * 2 ** tentativa)
+
+
+def ler_csv_infodengue(conteudo):
+    try:
+        df = pd.read_csv(io.BytesIO(conteudo))
+    except (pd.errors.ParserError, pd.errors.EmptyDataError) as erro:
+        raise ValueError(f"resposta do InfoDengue não é um CSV válido: {erro}") from erro
+    faltando = [c for c in COLUNAS_ESSENCIAIS if c not in df.columns]
+    if faltando:
+        raise ValueError(f"colunas essenciais ausentes na resposta: {faltando}")
+    return df
+
+
+def baixar_infodengue_municipio(geocode, dir_raw=DIR_RAW, manifesto=MANIFESTO):
+    url = URL_INFODENGUE.format(g=geocode, a=ANO_INICIO, b=ANO_FIM)
+    data_hora = datetime.now().astimezone().isoformat(timespec="seconds")
+    conteudo = baixar_com_tentativas(url)
+    df = ler_csv_infodengue(conteudo)
+
+    arquivo = Path(dir_raw) / f"{geocode}.csv"
+    arquivo.write_bytes(conteudo)
+    registrar_manifesto(Path(manifesto), data_hora, url, len(df), arquivo)
+    return len(df)
+
+
+def baixar_infodengue(municipios, dir_raw=DIR_RAW, manifesto=MANIFESTO, pausa=PAUSA):
+    dir_raw = Path(dir_raw)
+    dir_raw.mkdir(parents=True, exist_ok=True)
+    falhas = []
+    total = len(municipios)
+    for i, (geocode, nome) in enumerate(municipios, start=1):
+        if (dir_raw / f"{geocode}.csv").exists():
+            print(f"[{i}/{total}] {nome} ({geocode}): já congelado, mantido")
+            continue
+        try:
+            linhas = baixar_infodengue_municipio(geocode, dir_raw, manifesto)
+            print(f"[{i}/{total}] {nome} ({geocode}): {linhas} semanas")
+        except (RuntimeError, ValueError) as erro:
+            print(f"[{i}/{total}] {nome} ({geocode}): FALHOU ({erro})")
+            falhas.append((geocode, nome, str(erro)))
+        time.sleep(pausa)
+    return falhas
 
 
 def main():
     try:
-        municipios = baixar_municipios()
+        municipios = carregar_municipios()
     except (RuntimeError, ValueError) as erro:
         sys.exit(f"ERRO: {erro}")
-    print(f"{len(municipios)} municípios do ES obtidos (Serra = {GEOCODE_SERRA} presente)")
+    print(f"{len(municipios)} municípios do ES (Serra = {GEOCODE_SERRA} presente)")
+
+    falhas = baixar_infodengue(municipios)
+    if falhas:
+        lista = ", ".join(f"{nome} ({geocode})" for geocode, nome, _ in falhas)
+        sys.exit(f"ERRO: {len(falhas)} município(s) não baixado(s): {lista}. Rode de novo para baixar só os que faltam.")
+    print(f"dados de dengue dos {len(municipios)} municípios congelados em data/raw/")
 
 
 if __name__ == "__main__":

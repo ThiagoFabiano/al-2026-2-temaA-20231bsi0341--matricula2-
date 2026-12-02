@@ -1,0 +1,7 @@
+ano,recorte,casos_api,casprov_api,casos_sesa,razao_api_sesa,ordem_grandeza_confere,observacao,fonte_sesa
+2020,Serra,4534,4472,4581,0.9897,True,,"data/canal3/boletim_saude_ambiental_2020_dez.pdf, p. 5, Tabela 1"
+2020,Linhares,4768,3842,4738,1.0063,True,,"data/canal3/boletim_saude_ambiental_2020_dez.pdf, p. 5, Tabela 1"
+2020,Espírito Santo,46612,34727,46352,1.0056,True,,"data/canal3/boletim_saude_ambiental_2020_dez.pdf, p. 1, texto da página 1"
+2021,Serra,8,0,923,0.0087,False,"API quase sem notificações no ano (46 semanas com zero casos no ES inteiro): falha de alimentação da fonte, não ausência de dengue; níveis do ano não refletem a epidemia","data/canal3/boletim_saude_ambiental_2021_dez.pdf, p. 4, Tabela 1"
+2021,Linhares,74,0,5632,0.0131,False,"API quase sem notificações no ano (46 semanas com zero casos no ES inteiro): falha de alimentação da fonte, não ausência de dengue; níveis do ano não refletem a epidemia","data/canal3/boletim_saude_ambiental_2021_dez.pdf, p. 4, Tabela 1"
+2021,Espírito Santo,144,0,15364,0.0094,False,"API quase sem notificações no ano (46 semanas com zero casos no ES inteiro): falha de alimentação da fonte, não ausência de dengue; níveis do ano não refletem a epidemia","data/canal3/boletim_saude_ambiental_2021_dez.pdf, p. 5, Tabela 1"

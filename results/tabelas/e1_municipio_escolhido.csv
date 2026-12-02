@@ -1,0 +1,2 @@
+geocode,municipio,regiao_imediata,populacao,transicoes_validas,criterio_transicoes,min_semanas_nivel,criterio_semanas_nivel,elegivel,tentativas_descartadas
+3203205,Linhares,Linhares,171265,573,>= 400,14,>= 5,True,nenhuma

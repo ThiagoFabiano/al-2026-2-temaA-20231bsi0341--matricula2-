@@ -1,0 +1,16 @@
+recorte,nivel,pi,pi_laplace
+Serra,1,0.537522,0.533563
+Serra,2,0.223386,0.223752
+Serra,3,0.068063,0.070568
+Serra,4,0.17103,0.172117
+Serra,||pi - pi_alpha||_1,0.007917985,
+Linhares,1,0.356021,0.354561
+Linhares,2,0.209424,0.209983
+Linhares,3,0.024433,0.027539
+Linhares,4,0.410122,0.407917
+Linhares,||pi - pi_alpha||_1,0.007329242,
+ES agregado,1,0.774102,0.774009
+ES agregado,2,0.097554,0.097581
+ES agregado,3,0.010252,0.010295
+ES agregado,4,0.118092,0.118115
+ES agregado,||pi - pi_alpha||_1,0.000187394,

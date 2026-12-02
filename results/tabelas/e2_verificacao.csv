@@ -1,0 +1,4 @@
+recorte,P_nao_negativa,max_desvio_soma_linhas_P,P_alpha_nao_negativa,max_desvio_soma_linhas_P_alpha,soma_C,transicoes_validas_e1
+Serra,True,0.0,True,1.1102230246251565e-16,573,573
+Linhares,True,0.0,True,0.0,573,573
+ES agregado,True,0.0,True,1.1102230246251565e-16,44694,44694
