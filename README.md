@@ -36,12 +36,15 @@ Tempo aproximado de execução de `run_all.py`: _(a medir)_.
 
 `src/download.py` foi executado uma única vez para gerar `data/raw/` e `data/MANIFEST.txt` e **não** faz parte de `run_all.py`.
 
+`src/conferencia_canal3.py` foi executado uma única vez: baixou os Boletins Saúde Ambiental da Sesa-ES de dezembro de 2020 e de 2021 para `data/canal3/` (registrados no manifesto). Os totais de casos transcritos deles estão em `data/conferencia_canal3_sesa.csv`, com página e tabela de origem.
+
 ## Organização
 
 ```
 data/raw/            CSV brutos congelados do InfoDengue
 data/MANIFEST.txt    data/hora, URL, linhas e SHA-256 de cada arquivo
 src/download.py      download (executado uma única vez)
+src/conferencia_canal3.py  boletins da Sesa do Canal 3 (executado uma única vez)
 src/markov.py        funções gerais de cadeias de Markov
 src/etapa1.py ... src/etapa8.py
 tests/               testes automatizados (pytest)

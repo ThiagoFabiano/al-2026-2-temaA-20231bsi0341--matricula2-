@@ -1,0 +1,7 @@
+ano,recorte,geocode,casos_sesa,periodo_sesa,definicao_sesa,arquivo,pagina,tabela
+2020,Serra,3205002,4581,SE 1 a 53 (29/12/2019 a 02/01/2021),casos notificados de dengue,data/canal3/boletim_saude_ambiental_2020_dez.pdf,5,Tabela 1
+2020,Linhares,3203205,4738,SE 1 a 53 (29/12/2019 a 02/01/2021),casos notificados de dengue,data/canal3/boletim_saude_ambiental_2020_dez.pdf,5,Tabela 1
+2020,Espírito Santo,32,46352,SE 1 a 53 (29/12/2019 a 02/01/2021),casos notificados de dengue,data/canal3/boletim_saude_ambiental_2020_dez.pdf,1,texto da página 1
+2021,Serra,3205002,923,SE 1 a 52 (03/01/2021 a 01/01/2022),casos notificados de dengue,data/canal3/boletim_saude_ambiental_2021_dez.pdf,4,Tabela 1
+2021,Linhares,3203205,5632,SE 1 a 52 (03/01/2021 a 01/01/2022),casos notificados de dengue,data/canal3/boletim_saude_ambiental_2021_dez.pdf,4,Tabela 1
+2021,Espírito Santo,32,15364,SE 1 a 52 (03/01/2021 a 01/01/2022),casos notificados de dengue,data/canal3/boletim_saude_ambiental_2021_dez.pdf,5,Tabela 1
