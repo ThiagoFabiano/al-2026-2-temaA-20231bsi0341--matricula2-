@@ -32,7 +32,7 @@ python run_all.py   # regenera results/ a partir de data/raw/, sem internet
 pytest
 ```
 
-Tempo aproximado de execução de `run_all.py`: cerca de 5 s para as Etapas 1 e 2. As Etapas 3 a 8 ainda não estão implementadas: `run_all.py` as lista como pendentes ao final, sem interromper a execução.
+Tempo aproximado de execução de `run_all.py`: cerca de 6 s para as Etapas 1 a 4. As Etapas 5 a 8 ainda não estão implementadas: `run_all.py` as lista como pendentes ao final, sem interromper a execução.
 
 `src/download.py` foi executado uma única vez para gerar `data/raw/` e `data/MANIFEST.txt` e **não** faz parte de `run_all.py`.
 
@@ -58,6 +58,7 @@ tests/               testes automatizados (pytest)
 results/tabelas/     tabelas (CSV) usadas no relatório
 results/figuras/     figuras usadas no relatório
 relatorio/           fonte do relatório e PDF
+checklist.md         situação de cada item da entrega
 ```
 
 ## Figuras e tabelas do relatório
@@ -76,3 +77,11 @@ relatorio/           fonte do relatório e PDF
 | π e ‖π − π^(α)‖₁ (E2) | `results/tabelas/e2_pi_laplace.csv` | `src/etapa2.py` |
 | Verificações da E2 | `results/tabelas/e2_verificacao.csv` | `src/etapa2.py` |
 | Mapas de calor de P̂ (E2) | `results/figuras/e2_mapas_P.png` | `src/etapa2.py` |
+| π por três métodos e iterações do método das potências (E3) | `results/tabelas/e3_pi_metodos.csv` | `src/etapa3.py` |
+| Concordância entre métodos, resíduo e iterações × \|λ2\| (E3) | `results/tabelas/e3_concordancia.csv` | `src/etapa3.py` |
+| Menor k com P̂ᵏ > 0 e limite de Wielandt (E3) | `results/tabelas/e3_primitividade.csv` | `src/etapa3.py` |
+| π × frequência empírica de ocupação (E3) | `results/tabelas/e3_pi_vs_empirica.csv`, `results/figuras/e3_pi_vs_empirica.png` | `src/etapa3.py` |
+| Autovalores (E4) | `results/tabelas/e4_espectro.csv` | `src/etapa4.py` |
+| \|λ2\|, meia-vida, traço/determinante, κ1(V) e diferenças entre os cálculos de P̂⁵² (E4) | `results/tabelas/e4_resumo.csv` | `src/etapa4.py` |
+| P̂⁵² (E4) | `results/tabelas/e4_P52_{serra,escolhido,es}.csv` | `src/etapa4.py` |
+| Convergência ‖eᵢP̂ⁿ − π‖₁ com a reta C\|λ2\|ⁿ (E4) | `results/tabelas/e4_distancias.csv`, `results/figuras/e4_convergencia.png` | `src/etapa4.py` |
