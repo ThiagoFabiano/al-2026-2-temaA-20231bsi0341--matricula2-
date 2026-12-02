@@ -1,0 +1,26 @@
+geocode,municipio,regiao_intermediaria,regiao_imediata,populacao,transicoes_validas,semanas_nivel_1,semanas_nivel_2,semanas_nivel_3,semanas_nivel_4,min_semanas_nivel
+3205200,Vila Velha,Vitória,Vitória,493242,573,283,131,43,117,43
+3201308,Cariacica,Vitória,Vitória,375500,573,303,140,10,121,10
+3205309,Vitória,Vitória,Vitória,331785,573,294,139,48,93,48
+3201209,Cachoeiro de Itapemirim,Cachoeiro do Itapemirim,Cachoeiro de Itapemirim,196133,573,373,67,30,104,30
+3203205,Linhares,São Mateus,Linhares,171265,573,204,121,14,235,14
+3202405,Guarapari,Vitória,Vitória,132915,573,340,129,19,86,19
+3201506,Colatina,Colatina,Colatina,124575,573,294,140,15,125,15
+3204906,São Mateus,São Mateus,São Mateus,122386,573,291,106,9,168,9
+3200607,Aracruz,São Mateus,Linhares,99336,573,266,178,17,113,17
+3205101,Viana,Vitória,Vitória,71443,573,311,107,12,144,12
+3203320,Marataízes,Cachoeiro do Itapemirim,Cachoeiro de Itapemirim,46198,573,441,38,9,86,9
+3202801,Itapemirim,Cachoeiro do Itapemirim,Cachoeiro de Itapemirim,45801,573,417,64,11,82,11
+3200904,Barra de São Francisco,Colatina,Nova Venécia,40753,573,397,60,6,111,6
+3200805,Baixo Guandu,Colatina,Colatina,30676,573,394,100,11,69,11
+3202306,Guaçuí,Cachoeiro do Itapemirim,Alegre,28727,573,485,19,7,63,7
+3205010,Sooretama,São Mateus,Linhares,27255,573,373,110,7,84,7
+3200201,Alegre,Cachoeiro do Itapemirim,Alegre,26397,573,446,43,7,78,7
+3202454,Ibatiba,Cachoeiro do Itapemirim,Alegre,25296,573,484,19,6,65,6
+3202108,Ecoporanga,Colatina,Nova Venécia,21995,573,473,24,6,71,6
+3202207,Fundão,Vitória,Vitória,17884,573,440,52,5,77,5
+3204500,Santa Leopoldina,Vitória,Afonso Cláudio - Venda Nova do Imigrante - Santa Maria de Jetibá,15830,573,536,7,6,25,6
+3200300,Alfredo Chaves,Vitória,Vitória,13303,573,441,46,6,81,6
+3203106,Jerônimo Monteiro,Cachoeiro do Itapemirim,Cachoeiro de Itapemirim,11627,573,456,32,5,81,5
+3204401,Rio Novo do Sul,Cachoeiro do Itapemirim,Cachoeiro de Itapemirim,11017,573,505,14,6,49,6
+3201100,Bom Jesus do Norte,Cachoeiro do Itapemirim,Alegre,9832,573,492,22,7,53,7
