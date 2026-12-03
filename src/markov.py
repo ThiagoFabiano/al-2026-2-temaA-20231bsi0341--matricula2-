@@ -220,6 +220,15 @@ def potencia_quadrados(P, expoente):
     return resultado
 
 
+def potencia_repetida(P, expoente):
+    """P^expoente por multiplicação repetida: expoente - 1 produtos P @ P @ ... @ P."""
+    P = np.asarray(P, dtype=float)
+    resultado = np.eye(P.shape[0])
+    for _ in range(int(expoente)):
+        resultado = resultado @ P
+    return resultado
+
+
 def potencia_diagonalizacao(P, expoente):
     """P^expoente = V Lambda^expoente V^-1.
 

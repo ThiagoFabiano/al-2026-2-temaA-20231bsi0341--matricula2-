@@ -1,0 +1,4 @@
+recorte,max_dif_l1_entre_metodos,tolerancia,concorda,max_residuo_l1,modulo_lambda2,iteracoes_previstas_ln_tol_sobre_ln_lambda2,iteracoes_observadas_min,iteracoes_observadas_max
+Serra,6.694991783184889e-12,1e-10,True,8.458789224619068e-13,0.879408,215.0,201,205
+Linhares,9.470254441756865e-12,1e-10,True,8.795984773879439e-13,0.907108,283.4,222,264
+ES agregado,7.58464645256307e-12,1e-10,True,8.658386507764959e-13,0.885841,227.9,203,216

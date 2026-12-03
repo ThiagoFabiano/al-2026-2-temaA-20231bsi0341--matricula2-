@@ -213,3 +213,10 @@ def test_duplicata_gera_erro():
     with pytest.raises(ValueError):
         mk.contar_transicoes([202401, 202401, 202402], [1, 2, 2])
 # [/IA]
+
+
+# [IA] Claude (Claude Opus 5.5) - 2026-12-02 - teste da multiplicação repetida (usada na Etapa 4)
+def test_potencia_repetida_concorda_com_quadrados():
+    for n in (0, 1, 4, 52):
+        assert np.abs(mk.potencia_repetida(P_REF, n) - mk.potencia_quadrados(P_REF, n)).sum() < 1e-12
+# [/IA]
