@@ -4,13 +4,13 @@ Prazo: **8 de dezembro de 2026, 23h59**. A correção usa o commit apontado pela
 
 Legenda: `[x]` concluído · `[~]` parcial · `[ ]` a fazer. Atualize este arquivo no mesmo commit em que concluir cada item.
 
-_Última atualização: 2026-12-02 (Etapas 3 e 4)._
+_Última atualização: 2026-12-03 (Etapas 5 e 6)._
 
 ## Cronograma restante
 
 | Período | Meta | Responsável |
 |---|---|---|
-| até 3/12 | Revisar e integrar E3 e E4 (PR); E5 e E6 | |
+| até 3/12 | ~~Revisar e integrar E3 e E4 (PR); E5 e E6~~ feito | |
 | até 5/12 | E7 e E8 | |
 | até 6/12 | Relatório: resultados, discussão, conclusão, apêndices | |
 | 7/12 | Conferência final (Seção 12), clone limpo, tag `entrega-final` | |
@@ -37,16 +37,16 @@ Cada etapa precisa de: código + tabelas/figuras em `results/` + verificação o
 | E2 Estimação de P̂ | [x] | [x] P̂ ≥ 0, P̂1 = 1, soma de C | [x] | [ ] |
 | E3 Distribuição estacionária | [x] | [x] 3 métodos concordam até 1e-10; resíduo; Tabela 1 | [x] | [ ] |
 | E4 Espectro e convergência | [x] | [x] soma = traço, produto = det (1e-10) | [x] | [ ] |
-| E5 Permanência e primeira passagem | [ ] | [ ] Kac; M pela matriz Z; m14 e m41 da Tabela 1 | [~] funções em `markov.py` já testadas | [ ] |
-| E6 Cadeia absorvente | [ ] | [ ] B1 = 1; t, Var e B da Tabela 1; Neumann | [~] funções em `markov.py` já testadas | [ ] |
+| E5 Permanência e primeira passagem | [x] | [x] Kac (erro ~1e-14); M pela matriz Z (diferença ~1e-13); m14 e m41 da Tabela 1 | [x] | [ ] |
+| E6 Cadeia absorvente | [x] | [x] B1 = 1 (erro ≤ 2e-16); t, Var e B da Tabela 1; Neumann | [x] | [ ] |
 | E7 Previsão fora da amostra | [ ] | [ ] previsões somam 1; teste não usado no treino | [ ] | [ ] |
 | E8 Homogeneidade, ordem, municípios | [ ] | [ ] linhas de 16 estados estocásticas; G² por 2 implementações | [ ] | [ ] |
 
-### Detalhe das etapas pendentes
+### Detalhe das etapas
 
-**E5** — [ ] permanência 1/(1 − p̂ii) × corridas observadas (sem as censuradas pelo início, pelo fim ou por lacunas) · [ ] histograma das durações no nível 4 × geométrica · [ ] M pelos 4 sistemas 3×3 e pela matriz Z · [ ] tempos empíricos de primeira passagem 1→4 e 4→1 × m14 e m41
+**E5** — [x] permanência 1/(1 − p̂ii) × corridas observadas (sem as censuradas pelo início, pelo fim ou por lacunas) · [x] histograma das durações no nível 4 × geométrica · [x] M pelos 4 sistemas 3×3 e pela matriz Z · [x] tempos empíricos de primeira passagem 1→4 e 4→1 × m14 e m41
 
-**E6** — [ ] nível 4 absorvente: N, t e desvio-padrão · [ ] transientes {2,3}, absorventes {1,4}: B = NR · [ ] episódios empíricos (entrada em 2 vindo de 1 até a primeira visita a 1 ou 4), proporção terminada em 4, IC binomial de 95% e número de episódios · [ ] N pela inversa × somas parciais de Neumann para K crescente
+**E6** — [x] nível 4 absorvente: N, t e desvio-padrão · [x] transientes {2,3}, absorventes {1,4}: B = NR · [x] episódios empíricos (entrada em 2 vindo de 1 até a primeira visita a 1 ou 4), proporção terminada em 4, IC binomial de 95% (Wilson) e número de episódios · [x] N pela inversa × somas parciais de Neumann para K crescente (1 a 100 pedidos, mais 200, 500 e 1000 porque ρ(Q) ≈ 0,96–0,99)
 
 **E7** — [ ] P̂ de treino com 2015–2022, teste em 2023–2025 · [ ] Brier multicategoria e log-score (piso 1e-6) para h ∈ {1, 4, 8} · [ ] referências: persistência e climatologia · [ ] tabela horizonte × método (Serra e Linhares) · [ ] gráfico de 2024: probabilidade prevista do nível 4 com h = 4 × nível observado
 
@@ -57,7 +57,7 @@ Cada etapa precisa de: código + tabelas/figuras em `results/` + verificação o
 - [x] Método das potências e iteração π(k+1) = π(k)P escritos em laço explícito (`markov.pi_potencias`)
 - [x] Quadrados sucessivos escritos explicitamente (`markov.potencia_quadrados`)
 - [x] Aleatoriedade com `numpy.random.default_rng(2026)`
-- [~] Cada grandeza central por 2 caminhos: π [x], espectro [x], P̂ⁿ [x], M [ ] (E5), N [ ] (E6), t e B [ ] (E6)
+- [~] Cada grandeza central por 2 caminhos: π [x], espectro [x], P̂ⁿ [x], M [x] (E5), N [x] (E6), t e B [x] (E6, t confere com m14 da E5)
 - [ ] Relatório explica cada função de biblioteca usada (`linalg.solve` = LU com pivotamento parcial; `linalg.eig` = QR sobre a forma de Hessenberg; `linalg.inv`; `scipy.stats.chi2`)
 
 ## 4. Repositório (Entregável 1 — 8,0 pontos)
@@ -69,12 +69,12 @@ Cada etapa precisa de: código + tabelas/figuras em `results/` + verificação o
 - [x] `requirements.txt` com versões fixadas
 - [x] `IA_REGISTRO.md` atualizado a cada uso
 - [x] Trechos de código feitos com IA entre `# [IA]` e `# [/IA]`
-- [ ] `python run_all.py` gera todas as tabelas e figuras do relatório em menos de 30 min (hoje: ~6 s para E1–E4)
-- [ ] `pytest` cobrindo: Tabela 1 [x] · concordância entre métodos [~] · P̂1 = 1 [x] · Kac [x] · B1 = 1 [x] · série com lacuna feita à mão [x] — faltam os testes das E5–E8
-- [ ] **Histórico de commits** (situação em 2/12, contando merges):
-  - [ ] ≥ 15 commits no total — hoje 11
-  - [ ] ≥ 6 dias distintos — hoje 5 (19/11, 21/11, 28/11, 1/12, 2/12)
-  - [ ] ≥ 5 commits de cada integrante — Gabriel: 4 · Thiago: 7
+- [ ] `python run_all.py` gera todas as tabelas e figuras do relatório em menos de 30 min (hoje: ~9 s para E1–E6)
+- [ ] `pytest` cobrindo: Tabela 1 [x] · concordância entre métodos [~] · P̂1 = 1 [x] · Kac [x] · B1 = 1 [x] · série com lacuna feita à mão [x] · corridas e episódios em séries feitas à mão (E5, E6) [x] — 87 testes passando; faltam os testes das E7–E8
+- [x] **Histórico de commits** (situação em 3/12, contando merges):
+  - [x] ≥ 15 commits no total — hoje 17 (14 sem contar merges)
+  - [x] ≥ 6 dias distintos — hoje 6 (19/11, 21/11, 28/11, 1/12, 2/12, 3/12)
+  - [x] ≥ 5 commits de cada integrante — Gabriel: 7 (6 sem merge) · Thiago: 10 (8 sem merge)
   - Commits com e-mails diferentes do mesmo integrante: conferir se todos estão vinculados à conta do GitHub
 - [ ] **Tag `entrega-final`** no commit final: `git tag entrega-final && git push origin entrega-final`
 
