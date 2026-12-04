@@ -1,0 +1,4 @@
+recorte,max_desvio_soma_linhas_B,tolerancia,B_nao_negativa,B1_igual_1
+Serra,2.220446049250313e-16,1e-12,True,True
+Linhares,0.0,1e-12,True,True
+ES agregado,2.220446049250313e-16,1e-12,True,True

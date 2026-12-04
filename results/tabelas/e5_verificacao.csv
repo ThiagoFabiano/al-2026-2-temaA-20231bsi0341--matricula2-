@@ -1,0 +1,4 @@
+recorte,max_erro_kac,max_dif_M_sistemas_Z,tolerancia,kac_ok,concordancia_ok
+Serra,1.5987211554602254e-14,8.526512829121202e-14,1e-10,True,True
+Linhares,9.947598300641403e-14,2.2737367544323206e-13,1e-10,True,True
+ES agregado,2.842170943040401e-14,1.7053025658242404e-13,1e-10,True,True
