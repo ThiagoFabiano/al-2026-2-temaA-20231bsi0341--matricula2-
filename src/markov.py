@@ -56,7 +56,7 @@ def indice_semana(se):
 # Contagem e estimação
 
 
-def contar_transicoes(semanas, niveis, n=N_NIVEIS):
+def contar_transicoes(semanas, niveis, n=N_NIVEIS, incluir_inicio=None):
     """Matriz de contagens C = (n_ij) a partir de uma série de um município.
 
     Uma transição (X_t, X_t+1) só é contada se as duas semanas forem
@@ -64,6 +64,10 @@ def contar_transicoes(semanas, niveis, n=N_NIVEIS):
     {1, ..., n}. Lacunas (semana ausente ou nível ausente) interrompem a
     sequência. Semanas duplicadas geram erro: o critério de escolha entre
     registros duplicados deve ser aplicado antes (Etapa 1).
+
+    ``incluir_inicio``, se dado, é uma função da SE (AAAASS) da semana de
+    partida: só entram as transições cuja semana t a satisfaz (por exemplo,
+    as que começam nas SE 1-26 na Etapa 8).
     """
     semanas = np.asarray(semanas)
     niveis = np.asarray(niveis, dtype=float)
@@ -72,12 +76,15 @@ def contar_transicoes(semanas, niveis, n=N_NIVEIS):
 
     idx = np.array([indice_semana(s) for s in semanas], dtype=int)
     ordem = np.argsort(idx, kind="stable")
+    semanas_ord = semanas[ordem]
     idx, niveis = idx[ordem], niveis[ordem]
     if np.any(np.diff(idx) == 0):
         raise ValueError("há semanas duplicadas na série")
 
     C = np.zeros((n, n), dtype=int)
     for t in range(len(idx) - 1):
+        if incluir_inicio is not None and not incluir_inicio(int(semanas_ord[t])):
+            continue
         a, b = niveis[t], niveis[t + 1]
         consecutivas = idx[t + 1] - idx[t] == 1
         validos = (not np.isnan(a)) and (not np.isnan(b)) and 1 <= a <= n and 1 <= b <= n
@@ -329,4 +336,29 @@ def neumann_parcial(Q, K):
         termo = termo @ Q
         soma = soma + termo
     return soma
+# [/IA]
+
+
+# [IA] Claude (Claude Opus 5.5) - 2026-12-04 - contagem de trincas para a cadeia de 2ª ordem (Etapa 8)
+def contar_trincas(semanas, niveis, n=N_NIVEIS):
+    """Contagens n_ijk de trincas (X_t-1, X_t, X_t+1) = (i, j, k).
+
+    As três semanas precisam ser consecutivas no calendário epidemiológico e ter
+    nível em {1, ..., n}. Retorna um array n x n x n (índice = nível - 1).
+    """
+    semanas = np.asarray(semanas)
+    niveis = np.asarray(niveis, dtype=float)
+    idx = np.array([indice_semana(s) for s in semanas], dtype=int)
+    ordem = np.argsort(idx, kind="stable")
+    idx, niveis = idx[ordem], niveis[ordem]
+    if np.any(np.diff(idx) == 0):
+        raise ValueError("há semanas duplicadas na série")
+    T = np.zeros((n, n, n), dtype=int)
+    for t in range(1, len(idx) - 1):
+        trio = niveis[t - 1:t + 2]
+        consecutivas = idx[t] - idx[t - 1] == 1 and idx[t + 1] - idx[t] == 1
+        if consecutivas and not np.any(np.isnan(trio)) and np.all((trio >= 1) & (trio <= n)):
+            i, j, k = (int(x) - 1 for x in trio)
+            T[i, j, k] += 1
+    return T
 # [/IA]

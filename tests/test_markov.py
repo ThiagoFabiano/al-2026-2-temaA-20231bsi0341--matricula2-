@@ -220,3 +220,37 @@ def test_potencia_repetida_concorda_com_quadrados():
     for n in (0, 1, 4, 52):
         assert np.abs(mk.potencia_repetida(P_REF, n) - mk.potencia_quadrados(P_REF, n)).sum() < 1e-12
 # [/IA]
+
+
+# [IA] Claude (Claude Opus 5.5) - 2026-12-04 - testes da contagem filtrada pela semana de início e da contagem de trincas (Etapa 8)
+def test_contagem_filtrada_por_semana_de_inicio():
+    semanas = [202425, 202426, 202427, 202428]
+    niveis = [1, 2, 3, 4]
+    A = mk.contar_transicoes(semanas, niveis, incluir_inicio=lambda se: se % 100 <= 26)
+    B = mk.contar_transicoes(semanas, niveis, incluir_inicio=lambda se: se % 100 > 26)
+    assert A[0, 1] == 1 and A[1, 2] == 1 and A.sum() == 2  # 25->26 e 26->27 começam no semestre A
+    assert B[2, 3] == 1 and B.sum() == 1                   # 27->28 começa no semestre B
+    assert np.array_equal(A + B, mk.contar_transicoes(semanas, niveis))
+
+
+def test_contagem_de_trincas_com_lacuna():
+    # 01 02 03 04 consecutivas; 05 ausente; 06 07 08 consecutivas
+    semanas = [202401, 202402, 202403, 202404, 202406, 202407, 202408]
+    niveis = [1, 1, 2, 2, 3, 4, 4]
+    T = mk.contar_trincas(semanas, niveis)
+    assert T.sum() == 3
+    assert T[0, 0, 1] == 1  # (1,1,2)
+    assert T[0, 1, 1] == 1  # (1,2,2)
+    assert T[2, 3, 3] == 1  # (3,4,4)
+
+
+def test_trincas_somam_nas_transicoes():
+    semanas = list(range(202401, 202421))
+    niveis = [1, 1, 2, 3, 4, 4, 3, 2, 1, 1, 1, 2, 2, 3, 3, 4, 4, 4, 3, 2]
+    T = mk.contar_trincas(semanas, niveis)
+    C = mk.contar_transicoes(semanas, niveis)
+    # sem lacunas, somar a trinca no primeiro índice dá as transições exceto a primeira
+    C_sem_primeira = C.copy()
+    C_sem_primeira[niveis[0] - 1, niveis[1] - 1] -= 1
+    assert np.array_equal(T.sum(axis=0), C_sem_primeira)
+# [/IA]
