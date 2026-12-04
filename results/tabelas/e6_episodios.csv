@@ -1,0 +1,4 @@
+recorte,n_episodios,terminam_em_4,proporcao_observada,ic95_inferior,ic95_superior,largura_ic,B_2_4_modelo,B_dentro_do_ic,aviso
+Serra,12,4,0.333333,0.13812,0.609378,0.471258,0.360656,True,"poucos episódios (< 30), IC largo"
+Linhares,10,5,0.5,0.236593,0.763407,0.526814,0.631206,True,"poucos episódios (< 30), IC largo"
+ES agregado,783,208,0.265645,0.235907,0.297671,0.061764,0.292718,True,
