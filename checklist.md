@@ -4,14 +4,14 @@ Prazo: **8 de dezembro de 2026, 23h59**. A correção usa o commit apontado pela
 
 Legenda: `[x]` concluído · `[~]` parcial · `[ ]` a fazer. Atualize este arquivo no mesmo commit em que concluir cada item.
 
-_Última atualização: 2026-12-03 (Etapas 5 e 6)._
+_Última atualização: 2026-12-04 (Etapas 7 e 8)._
 
 ## Cronograma restante
 
 | Período | Meta | Responsável |
 |---|---|---|
 | até 3/12 | ~~Revisar e integrar E3 e E4 (PR); E5 e E6~~ feito | |
-| até 5/12 | E7 e E8 | |
+| até 5/12 | ~~E7 e E8~~ feito (falta baixar o Censo 2022) | |
 | até 6/12 | Relatório: resultados, discussão, conclusão, apêndices | |
 | 7/12 | Conferência final (Seção 12), clone limpo, tag `entrega-final` | |
 | 8/12 | Envio do PDF `AL-2026-2-TemaA-20231BSI0341-20231BSI0325.pdf` | |
@@ -39,8 +39,8 @@ Cada etapa precisa de: código + tabelas/figuras em `results/` + verificação o
 | E4 Espectro e convergência | [x] | [x] soma = traço, produto = det (1e-10) | [x] | [ ] |
 | E5 Permanência e primeira passagem | [x] | [x] Kac (erro ~1e-14); M pela matriz Z (diferença ~1e-13); m14 e m41 da Tabela 1 | [x] | [ ] |
 | E6 Cadeia absorvente | [x] | [x] B1 = 1 (erro ≤ 2e-16); t, Var e B da Tabela 1; Neumann | [x] | [ ] |
-| E7 Previsão fora da amostra | [ ] | [ ] previsões somam 1; teste não usado no treino | [ ] | [ ] |
-| E8 Homogeneidade, ordem, municípios | [ ] | [ ] linhas de 16 estados estocásticas; G² por 2 implementações | [ ] | [ ] |
+| E7 Previsão fora da amostra | [x] | [x] previsões somam 1 (desvio < 1e-12); nenhuma semana de 2023–2025 no treino | [x] | [ ] |
+| E8 Homogeneidade, ordem, municípios | [~] | [x] linhas de 16 estados estocásticas e com estrutura (i,j)→(j,k); G² igual nas 2 implementações (dif. ~3e-12) | [x] | [ ] |
 
 ### Detalhe das etapas
 
@@ -48,9 +48,9 @@ Cada etapa precisa de: código + tabelas/figuras em `results/` + verificação o
 
 **E6** — [x] nível 4 absorvente: N, t e desvio-padrão · [x] transientes {2,3}, absorventes {1,4}: B = NR · [x] episódios empíricos (entrada em 2 vindo de 1 até a primeira visita a 1 ou 4), proporção terminada em 4, IC binomial de 95% (Wilson) e número de episódios · [x] N pela inversa × somas parciais de Neumann para K crescente (1 a 100 pedidos, mais 200, 500 e 1000 porque ρ(Q) ≈ 0,96–0,99)
 
-**E7** — [ ] P̂ de treino com 2015–2022, teste em 2023–2025 · [ ] Brier multicategoria e log-score (piso 1e-6) para h ∈ {1, 4, 8} · [ ] referências: persistência e climatologia · [ ] tabela horizonte × método (Serra e Linhares) · [ ] gráfico de 2024: probabilidade prevista do nível 4 com h = 4 × nível observado
+**E7** — [x] P̂ de treino com 2015–2022, teste em 2023–2025 · [x] Brier multicategoria e log-score (piso 1e-6) para h ∈ {1, 4, 8} · [x] referências: persistência e climatologia · [x] tabela horizonte × método (Serra e Linhares) · [x] gráfico de 2024: probabilidade prevista do nível 4 com h = 4 × nível observado
 
-**E8** — [ ] P̂A (SE 1–26) e P̂B (SE 27–53) do ES; G² e graus de liberdade; quantil 0,95 da qui-quadrado · [ ] G² conferido com `scipy.stats` · [ ] A = P̂A²⁶P̂B²⁶ e sua π · [ ] cadeia de 2ª ordem de Serra em 16 estados; BIC das ordens 1 e 2; marginal da π de 16 estados · [ ] π4, |λ2| e m14 de todos os elegíveis; gráfico π4 × população (Censo 2022, destacando Serra e Linhares); tabela dos 10 maiores π4
+**E8** — [x] P̂A (SE 1–26) e P̂B (SE 27–53) do ES; G² e graus de liberdade; quantil 0,95 da qui-quadrado · [x] G² conferido com `scipy.stats` · [x] A = P̂A²⁶P̂B²⁶ e sua π · [x] cadeia de 2ª ordem de Serra em 16 estados; BIC das ordens 1 e 2 (com as duas contagens de parâmetros); marginal da π de 16 estados · [x] π4, \|λ2\| e m14 de todos os elegíveis; tabela dos 10 maiores π4 · [~] gráfico π4 × população: **falta rodar uma vez `python -m src.download_censo`** (hoje usa o `pop` do InfoDengue) e commitar `data/raw/censo2022_es.json` + `MANIFEST.txt` · [ ] justificar por escrito os graus de liberdade e a contagem de parâmetros do BIC
 
 ## 3. Ferramentas e verificação (Seção 7)
 
@@ -65,12 +65,12 @@ Cada etapa precisa de: código + tabelas/figuras em `results/` + verificação o
 - [ ] **Repositório público** (sem isso, R1–R4 valem zero)
 - [ ]**Nome do repositório** com as duas matrículas: renomear `al-2026-2-temaA-20231bsi0341--matricula2-` para `al-2026-2-temaA-20231bsi0341-20231bsi0325`  e atualizar o `git remote set-url`
 - [x] `README.md` com integrantes, município escolhido, Python, comandos, tabela figura/tabela → arquivo
-- [ ] `README.md`: tempo final de execução e linhas das Etapas 5–8 na tabela
+- [x] `README.md`: tempo final de execução e linhas das Etapas 5–8 na tabela
 - [x] `requirements.txt` com versões fixadas
 - [x] `IA_REGISTRO.md` atualizado a cada uso
 - [x] Trechos de código feitos com IA entre `# [IA]` e `# [/IA]`
-- [ ] `python run_all.py` gera todas as tabelas e figuras do relatório em menos de 30 min (hoje: ~9 s para E1–E6)
-- [ ] `pytest` cobrindo: Tabela 1 [x] · concordância entre métodos [~] · P̂1 = 1 [x] · Kac [x] · B1 = 1 [x] · série com lacuna feita à mão [x] · corridas e episódios em séries feitas à mão (E5, E6) [x] — 87 testes passando; faltam os testes das E7–E8
+- [x] `python run_all.py` gera todas as tabelas e figuras do relatório em menos de 30 min (hoje: ~11 s para E1–E8)
+- [x] `pytest` cobrindo: Tabela 1 [x] · concordância entre métodos [x] · P̂1 = 1 [x] · Kac [x] · B1 = 1 [x] · série com lacuna feita à mão [x] · corridas e episódios em séries feitas à mão (E5, E6) [x] · E7 e E8 [x] — 117 testes passando
 - [x] **Histórico de commits** (situação em 3/12, contando merges):
   - [x] ≥ 15 commits no total — hoje 17 (14 sem contar merges)
   - [x] ≥ 6 dias distintos — hoje 6 (19/11, 21/11, 28/11, 1/12, 2/12, 3/12)
