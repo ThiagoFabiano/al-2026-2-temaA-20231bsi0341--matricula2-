@@ -1,0 +1,3 @@
+ordem,log_verossimilhanca,n_trincas,parametros_livres,BIC,parametros_cheios,BIC_cheio,razao_verossimilhanca,gl_razao,p_valor_razao,ordem_preferida_bic,ordem_preferida_bic_cheio,pares_sem_trincas
+1,-213.101163,572,11,496.042855,12,502.391994,38.518429,3,2.1951758082083027e-08,2,1,"(4,3)"
+2,-193.841949,572,14,476.571843,48,692.442569,38.518429,3,2.1951758082083027e-08,2,1,"(4,3)"

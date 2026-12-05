@@ -1,0 +1,19 @@
+recorte,h,metodo,n_previsoes,brier,log_score,brier_skill_vs_climatologia,observacoes_com_prob_zero
+Serra,1,cadeia de Markov,156,0.167203,0.438024,0.753915,1
+Serra,1,persistência,156,0.179487,1.239854,0.735836,14
+Serra,1,climatologia,156,0.679453,1.308247,0.0,0
+Serra,4,cadeia de Markov,153,0.38233,0.733041,0.427167,0
+Serra,4,persistência,153,0.535948,3.702196,0.197007,41
+Serra,4,climatologia,153,0.667437,1.274203,0.0,0
+Serra,8,cadeia de Markov,149,0.52622,0.990079,0.198052,0
+Serra,8,persistência,149,0.885906,6.119622,-0.350103,66
+Serra,8,climatologia,149,0.656176,1.257531,0.0,0
+Linhares,1,cadeia de Markov,156,0.243081,0.579743,0.635945,1
+Linhares,1,persistência,156,0.282051,1.948341,0.57758,22
+Linhares,1,climatologia,156,0.667703,1.176907,0.0,0
+Linhares,4,cadeia de Markov,153,0.437558,0.822631,0.339523,0
+Linhares,4,persistência,153,0.614379,4.24398,0.072618,47
+Linhares,4,climatologia,153,0.662487,1.168845,0.0,0
+Linhares,8,cadeia de Markov,149,0.53167,0.963292,0.2016,0
+Linhares,8,persistência,149,0.845638,5.841457,-0.269881,63
+Linhares,8,climatologia,149,0.665919,1.175882,0.0,0
